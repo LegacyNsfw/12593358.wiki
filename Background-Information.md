@@ -1,45 +1,12 @@
-### Flash Memory Ranges
+Here's where I hope to document patterns in the code, to help make sense of things.
 
-The 512kb flash memory chip is split into the following segments:
+### Table Lookups
 
-|Start |End |Name |Notes
-|---:|----:|---:|---:|
-|20000|7FFFF|Operating System 3|
-|40000|5FFFF|Operating System 2|
-|20000|3FFFF|Operating System 1|
-|8000|1FFFF|Calibration| See the segment information below
-|6000|7FFF|Parameter 2| See the not about parameter blocks below
-|4000|5FFF|Parameter 1| 
-|0|3FFF|Boot|See boot block notes below
+The values used to look up cells in curve-tables and surface-tables are not the raw values that are used for other calculations. Instead those values are scaled into two-byte fixed-point numbers where the integer portion of the number identifies the index into a table, and the fractional portion is used to iterpolate between cells. 
 
-The calibration block is what most folks think of as the "tune." This is where most of the tables defined in the XDF file are located.
+It's a bit tricky to understand but have a look at the documentation for the Motorola 68000 tblun and tublsn instructions to see how they get used (those are the "table lookup unsigned" and "table lookup signed" instructions, respectively).
 
-Right after the ignition is turned off, the PCM will erase and rewrite one of the parameter blocks, storing information about OBD2 diagnostics, among other things. One of these blocks is typically populated with information, the other is typically empty (all bytes 0xFF).
+So, when you find code that is doing a table lookup, and you know the X and Y values are, for example, RPM and load... label those RpmIndex and LoadIndex. Then look for the code that sets those values. The inputs to that code will probably the actual RPM and load values.
 
-The boot block contains code for OBD2 communications. In theory, if the other blocks are corrupted by a bad flash (or a perfect flash for a corrupted .bin file) the PCM will execute just the boot code, which is enough to enable you to recover the PCM.
+Also note that a lot of table lookups are done in small functions. After you label the tables themselves, look for code that references the tables and then does a JSR to a small function with a couple of tblun or tlbsn instructions. I named those TableLookupUnsigned and TableLookupSigned. The more stuff you name, the more you'll see names (rather than just hex addresses) when you're looking in other parts of the code.
 
-### Calibration Segmentation
-
-|Start |End |Checksum location |Purpose
-|---:|----:|---:|---:|
-| 0x1EEA0|0x1EF9F|0x1EEA2|Speedometer
-| 0x1E520|0x1EE9F|0x1E522|System
-| 0x1C800|0x1E51F|0x1C802|Fuel System
-| 0x1BE00|0x1C7FF|0x1BE02|Transmmission diagnostics
-| 0x16E00|0x1BDFF|0x16E02|Transmission calibration
-| 0x14000|0x16DFF|0x14002|Engine diagnostics
-|0x8000|0x13FFF|0x8002|Engine calibration
-
-If you sum up all of the 16-bit words in a segment, including the checksum, the resulting sum must be zero. So the checksum is the twos-complement negative of the sum of all of the other bytes.
-
-### Operating System Checksum
-
-The operating system is checksummed by adding these ranges...
-
-|Start|End
-|----|----
-|0x200000|0x07FFFF
-|0x000502|0x003FFF
-|0x000000|0x004FFF
-
-...with the checksum saved in 16 bits at 0x500
