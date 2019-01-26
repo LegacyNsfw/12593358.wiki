@@ -1,4 +1,10 @@
-Here's where I hope to document patterns in the code, to help make sense of things.
+Things to help make sense of other things.
+
+### Entry Points
+
+When the CPU powers up, initializes the stack pointer with the value stored in the first four bytes of memory (0xFFCE00 in this case), and then it initializes the instruction pointer with the value in the next four bytes (0x440 in this case). So, go to address 0x440 in IDA and press 'c' to mark that as code. This will disassemble a couple kilobytes.
+
+The start of the operating system flash block is also an entry point, so go to 0x20000 and press 'c' there too.
 
 ### Table Lookups
 
