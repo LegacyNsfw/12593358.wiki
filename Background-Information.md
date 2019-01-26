@@ -38,8 +38,8 @@ The operating system is checksummed by adding these ranges...
 
 |Start|End
 |----|----
-|0x200000|0x7FFFF
+|0x200000|0x07FFFF
 |0x000502|0x003FFF
-|0x000000|0x0004FFF
+|0x000000|0x004FFF
 
 ...with the checksum saved in 16 bits at 0x500
