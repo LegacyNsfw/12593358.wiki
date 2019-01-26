@@ -1,6 +1,7 @@
 ### Memory ranges
 
-The 512kb flash memory chip is split into the following segments:'
+The 512kb flash memory chip is split into the following segments:
+
 |Start |End |Name |Notes
 |---:|----:|---:|---:|
 |20000|7FFFF|Operating System 3|
