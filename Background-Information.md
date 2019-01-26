@@ -2,7 +2,7 @@
 
 The 512kb flash memory chip is split into the following segments:'
 |Start |End |Name |Notes
-|----|----|---|----
+|---:|----:|---:|---:|
 |20000|7FFFF|Operating System 3|
 |40000|5FFFF|Operating System 2|
 |20000|3FFFF|Operating System 1|
