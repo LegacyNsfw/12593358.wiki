@@ -1,3 +1,5 @@
+See also: https://pcmhacking.net/forums/viewtopic.php?f=42&t=6240
+
 ### Flash Memory Ranges
 
 The 512kb flash memory chip is split into the following segments:
