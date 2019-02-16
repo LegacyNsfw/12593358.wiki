@@ -1,5 +1,3 @@
-See also: https://pcmhacking.net/forums/viewtopic.php?f=42&t=6240
-
 ### Flash Memory Ranges
 
 The 512kb flash memory chip is split into the following segments:
@@ -21,6 +19,8 @@ Right after the ignition is turned off, the PCM will erase and rewrite one of th
 The boot block contains code for OBD2 communications. In theory, if the other blocks are corrupted by a bad flash (or a perfect flash for a corrupted .bin file) the PCM will execute just the boot code, which is enough to enable you to recover the PCM.
 
 ### Calibration Segmentation
+
+See also: https://pcmhacking.net/forums/viewtopic.php?f=42&t=6240
 
 |Start |End |Checksum location |Purpose
 |---:|----:|---:|---:|
