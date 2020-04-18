@@ -4,7 +4,7 @@ Do we want to make our own customized operating systems? Of course we do.
 
 How do we start? By finding the code that needs to be changed.
 
-How are we gonan do that? I'm so glad you asked...
+How are we gonna do that? I'm so glad you asked...
 
 I started trying to disassemble the OS that came in my car a couple weeks ago, and have made enough progress that I think it's worth documenting how I did it, in case other people want to do something similar for other operating systems. I just put everything I've got so far on GitHub. It is admittedly not much, but there's enough that I'm pretty optimistic about where this is all going.
 
